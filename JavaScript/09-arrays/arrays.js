@@ -106,5 +106,57 @@ console.log(numeros);
 /**
  *  Percorrendo arrays
  *  
- *      Podemos utilizar o for, for/in e for/of para percorrer arrays como vimos quando estudamos estruturas de repetição, agora veremos métodos de array para realizar esta função.
+ *      Podemos utilizar o for, for/in e for/of para percorrer arrays como vimos quando estudamos estruturas de repetição, agora veremos métodos para percorrer arrays. 
+ *  veremos os principais métodos: forEach(), map(), filter(), find() e reduce().
+ *      forEach() e map() percorrem o array e executam uma função para cada elemento do array, a diferença é que o forEach() não retorna nada e array original sofre as modificações definida pela função, 
+ *  já o map() retorna um novo array com os elementos modificados.
+ *      filter() e find(), filter() percorre o array e retorna um novo array com os elementos que atenderem a condição definida na função. O find() é semelhante ao filter() mas retorna apenas o primeiro elemento 
+ *  que atender a condição definida na função.
+ *      reduce() percorre o array e retorna um único valor, que é o resultado da operação aplicada a todos os elementos do array, a operação é definida na função.
+ * 
+ *  Sintaxe:
+ * 
+ *      nomeArray.forEach((elemento, indice, array) => {
+ *          // Código a ser executado para cada elemento do array
+ *      });
+ *  
+ *      nomeArray.map((elemento, indice, array) => {
+ *         // Código a ser executado para cada elemento do array
+ *      });
  */
+
+console.log('')
+console.log('Percorrendo arrays com forEach() e map():');
+
+console.log('')
+console.log('forEach()');
+numeros.forEach((elemento, indice) => {                 // Melhor utilizado quando precisamos apenas percorrer o array e realizar alguma ação com os elementos, sem a necessidade de retornar um novo array.
+    console.log(`O elemento do índice ${indice} é ${elemento}`);
+});
+
+console.log('')
+console.log('map()');
+let numerosDobrados = numeros.map((elemento) => {       // Melhor utilizado quando precisamos percorrer o array e retornar um novo array com os elementos modificados.
+    return elemento * 2;
+});
+console.log(numerosDobrados);
+
+console.log('')
+console.log('filter()');
+let resultadoFilter = numeros.filter((elemento) => {    // Melhor utilizado quando precisamos percorrer o array e retornar um novo array com os elementos que atendem a uma condição.
+    return elemento >= 5;
+});
+console.log(resultadoFilter);
+
+console.log('')
+console.log('find()');
+let resultadoFind = numeros.find((elemento) => {        // Melhor utilizado quando precisamos percorrer o array e retornar o primeiro elemento que atende a uma condição.
+    return elemento >= 5;                               // Note que usamos a mesma condição do filter() mas o resultado é diferente, pois o find() retorna apenas o primeiro elemento que atende a condição.
+});
+console.log(resultadoFind);
+
+console.log('')
+console.log('reduce()');
+let red = numeros.reduce((acumulador, elemento) => {    // Melhor utilizado quando precisamos realizar uma operação que retorne um único valor.
+    return acumulador + elemento;                       // Note que o acumulador é o valor retornado na iteração anterior, e o elemento é o valor do elemento atual do array.
+});
