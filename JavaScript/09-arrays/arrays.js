@@ -104,7 +104,7 @@ console.log(numeros);
 // Note que quando adicionamos mais de um número de uma só vez ele realiza gravação de acordo com o descrito, mas se tentarmos realizar a mesma ordem um elemento p vez ele não sai como o esperado.
 
 /**
- *  Percorrendo arrays
+ *  Métodos para percorrendo arrays
  *  
  *      Podemos utilizar o for, for/in e for/of para percorrer arrays como vimos quando estudamos estruturas de repetição, agora veremos métodos para percorrer arrays. 
  *  veremos os principais métodos: forEach(), map(), filter(), find() e reduce().
