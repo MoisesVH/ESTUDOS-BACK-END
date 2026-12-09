@@ -7,10 +7,13 @@ function cadastrarUsuario(nome, telefone, email, endereco, experiencias, formaco
     };
 
     let curriculo = {
-        nome: nome,
-        telefone: telefone,
-        email: email,
-        endereco: endereco,
+        
+        dadosPessoais: {
+            nome: nome,
+            telefone: telefone,
+            email: email
+        },
+        endereco: { ...endereco},
         experiencias: [...experiencias],
         formacoes: [...formacoes],
         habilidades: [...habilidades]
@@ -61,28 +64,36 @@ function mostrarCurriculo(curriculo) {
     console.log(`-----------------------------------`);
     console.log(`             Currículo             `);
     console.log(`-----------------------------------`);
-    console.log(`Nome: ${curriculo.nome}`);
-    console.log(`Telefone: ${curriculo.telefone}`);
-    console.log(`Email: ${curriculo.email}`);
-    console.log(`Endereço: ${curriculo.endereco}`);
+    for (let [chave, valor] of Object.entries(curriculo.dadosPessoais)) {
+        console.log(`${chave}: ${valor}`);
+    };
     console.log('');
+    console.log(`-----------------------------------`);
+    console.log('Endereço: ');
+    for (let valor of Object.keys(curriculo.endereco)) {
+        console.log(`${curriculo.endereco[valor]},`);
+    };
+    console.log('');
+    console.log(`-----------------------------------`);
     console.log('Experiências:');
     for (let exp of curriculo.experiencias) {
         console.log(` - ${exp}`);
     };
     console.log('');
+    console.log(`-----------------------------------`);
     console.log('Formações:');
     for (let form of curriculo.formacoes) {
         console.log(` - ${form}`);
     };
     console.log('');
+    console.log(`-----------------------------------`);
     console.log('Habilidades:');
     for (let hab of curriculo.habilidades) {
         console.log(` - ${hab}`);
     };
 };
 
-let curriculo01 = cadastrarUsuario('Moisés Viana Honorato', '7998781990', 'moisesbr2005@gmail.com', 'Rua Getúlio Vargas 383, Pov. Brejão dos Negros, Brejo Grande/SE, 49995-000', ['Atendimento ao Cliente'], ['Ensino superior completo'], ['JavaScript', 'Node.js']);
+let curriculo01 = cadastrarUsuario('Moisés Viana Honorato', '7998781990', 'moisesbr2005@gmail.com', {"rua": "Rua Getúlio Vargas", "numero": "383", "bairro": "Pov. Brejão dos Negros", "cidade": "Brejo Grande", "uf": "SE", "cep": "49995-000" }, ['Atendimento ao Cliente'], ['Ensino superior completo'], ['JavaScript', 'Node.js']);
 
 adicionarExperiencia(curriculo01, 'Desenvolvedor Back-End');
 adicionarFormacao(curriculo01, 'CST Análise e Desenvolvimento de Sistemas');
